@@ -652,12 +652,14 @@ function DetailIntroScreen({ question, update, ScoreBar, UndoBtn }) {
 // ============================
 // MediaDisplay
 // ============================
+const mediaPath = (url) => `${import.meta.env.BASE_URL}${url.replace(/^\//, "")}`;
+
 function MediaDisplay({ question }) {
   const [imgError, setImgError] = useState(false);
   const [videoError, setVideoError] = useState(false);
 
   if (question.output === "음악") {
-    const base = question.mediaUrl.replace(/\.[^.]+$/, "");
+    const base = mediaPath(question.mediaUrl).replace(/\.[^.]+$/, "");
     return (
       <div className="media-audio-wrap">
         <div className="audio-icon">🎵</div>
@@ -675,7 +677,7 @@ function MediaDisplay({ question }) {
     if (imgError) return <div className="media-error">📁 {question.mediaUrl} 파일을 확인해주세요.</div>;
     return (
       <div className="media-img-wrap">
-        <img src={question.mediaUrl} alt={`Q${question.id}`} className="media-img" onError={() => setImgError(true)} />
+        <img src={mediaPath(question.mediaUrl)} alt={`Q${question.id}`} className="media-img" onError={() => setImgError(true)} />
       </div>
     );
   }
@@ -684,7 +686,7 @@ function MediaDisplay({ question }) {
     return (
       <div className="media-double-wrap">
         {question.mediaUrls.map((url, i) => (
-          <img key={i} src={url} alt={`Q${question.id}-${i + 1}`} className="media-img-half" />
+          <img key={i} src={mediaPath(url)} alt={`Q${question.id}-${i + 1}`} className="media-img-half" />
         ))}
       </div>
     );
@@ -695,7 +697,7 @@ function MediaDisplay({ question }) {
     return (
       <div className="media-video-wrap">
         <video controls className="media-video" key={question.id} onError={() => setVideoError(true)}>
-          <source src={question.mediaUrl} type="video/mp4" />
+          <source src={mediaPath(question.mediaUrl)} type="video/mp4" />
           브라우저가 영상을 지원하지 않습니다.
         </video>
       </div>
